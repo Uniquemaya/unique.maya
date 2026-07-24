@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(timeout 60 npm install -D sharp)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(node -e ' *)",
+      "Bash(node scripts/optimize-hero.cjs)",
+      "Bash(timeout 40 npm install -D ffmpeg-static fluent-ffmpeg)",
+      "Bash(npm approve-scripts *)",
+      "Bash(node -e \"console.log\\(require\\('ffmpeg-static'\\)\\)\")",
+      "Bash(\"./node_modules/ffmpeg-static/ffmpeg.exe\" -version)",
+      "Bash(rm -f scripts/transcode-done.txt)",
+      "Bash(node scripts/transcode-videos.cjs)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:5174/assets/ai%20photo/transfer%20-%2013.png\" --max-time 5)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:5174/assets/ai%20photo/ethnic&futurism%20style%201.jpeg\" --max-time 5)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:5174/assets/hero-main/hero-main.jpg\" --max-time 5)",
+      "Bash(node scripts/verify-assets.mjs)",
+      "Bash(rm -f scripts/verify-assets.mjs scripts/optimize-hero.cjs scripts/transcode-videos.cjs scripts/transcode-extra.cjs scripts/transcode.log scripts/transcode-extra.log scripts/transcode-done.txt)",
+      "Bash(rmdir scripts *)",
+      "Bash(npm uninstall *)",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(awk '{print \"[\"$0\"]\"}')"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #050507;
+  --color-graphite: #17181d;
+  --color-graphite-soft: #1c1d24;
+  --color-silver: #c7ccd6;
+  --color-silver-dim: #8b909c;
+  --color-platinum: #e7e9ee;
+  --color-milk: #f6f4ef;
+  --color-gold: #b79a6b;
+
+  --font-serif: 'Fraunces', 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --hero-ease-lux: cubic-bezier(0.16, 0.8, 0.24, 1);
+  --hero-dur-slow: 1.6s;
+  --hero-dur-med: 0.9s;
+
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Always-dark by design (no light-mode fallback) — also acts as a safety
+   net so nothing but the intended obsidian/graphite ever shows through,
+   and clips any transform/negative-margin overflow from decorative
+   elements (star cursor, hero bleed, canvas) that could otherwise create
+   a horizontal scrollbar. */
+html,
+body {
+  margin: 0;
+  background: var(--color-obsidian);
+  overflow-x: hidden;
+}
+
+/* Hides the native pointer everywhere while the site-wide StarCursor is
+   active (desktop, motion allowed) — toggled by StarCursor.jsx. */
+.star-cursor-active,
+.star-cursor-active * {
+  cursor: none !important;
+}
+
+/* ============ Hero (first screen) ============ */
+
+.hero-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.hero-root {
+  text-align: left;
+}
+
+.motion-reduced,
+.motion-reduced * {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes hero-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(2%, 3%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, -2%, 0) scale(1.05);
+  }
+}
+
+@keyframes hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes hero-grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-1%, 1%);
+  }
+  30% {
+    transform: translate(1%, -1%);
+  }
+  50% {
+    transform: translate(-1%, -1%);
+  }
+  70% {
+    transform: translate(1%, 1%);
+  }
+  90% {
+    transform: translate(-1%, 1%);
+  }
+}
+
+@keyframes hero-scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(38px);
+    opacity: 0;
+  }
+}
+
+.hero-light-drift {
+  animation: hero-drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-star {
+  animation: hero-twinkle var(--dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hero-grain-layer {
+  animation: hero-grain 1.6s steps(8) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.hero-scroll-dot {
+  animation: hero-scroll-dot 2.6s var(--hero-ease-lux) infinite;
+}
+
+@media (max-width: 767px) {
+  .hero-bleed {
+    /* full-bleed breakout is safe on mobile too — no fixed-position jank on Safari */
+  }
+}
