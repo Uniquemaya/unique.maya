@@ -20,7 +20,13 @@
       "Bash(rmdir scripts *)",
       "Bash(npm uninstall *)",
       "Bash(taskkill //F //IM node.exe)",
-      "Bash(awk '{print \"[\"$0\"]\"}')"
+      "Bash(awk '{print \"[\"$0\"]\"}')",
+      "Bash(xargs grep -l -i \"portfolio\\\\|projects\")",
+      "Bash(identify diamond-veil-new-1.png)",
+      "Read(//tmp/**)",
+      "Bash(jobs)",
+      "Bash(powershell -Command \"Get-Process -Name node -ErrorAction SilentlyContinue | Select-Object Id,ProcessName\" 2>&1)",
+      "Bash(chromium-cli *)"
     ]
   }
 }
