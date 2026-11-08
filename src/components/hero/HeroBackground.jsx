@@ -34,7 +34,7 @@ export default function HeroBackground({ videoSrc, posterSrc }) {
           src={fallbackImageSrc}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: isMobile ? '58% 22%' : '50% 32%' }}
+          style={{ objectPosition: isMobile ? '46% 50%' : '50% 28%' }}
           fetchPriority="high"
           decoding="async"
         />

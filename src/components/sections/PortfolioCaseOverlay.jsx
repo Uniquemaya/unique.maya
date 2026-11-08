@@ -1,9 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { luxEase } from '../../lib/motion'
+import { useLanguage } from '../../lib/i18n/LanguageContext'
+import MediaLightbox from '../common/MediaLightbox'
+import VideoCard from '../common/VideoCard'
 
 export default function PortfolioCaseOverlay({ work, onClose }) {
   const panelRef = useRef(null)
+  const [lightboxItem, setLightboxItem] = useState(null)
+  const { t } = useLanguage()
 
   useEffect(() => {
     if (!work) return
@@ -13,6 +18,7 @@ export default function PortfolioCaseOverlay({ work, onClose }) {
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
+        if (lightboxItem) return // MediaLightbox handles its own Escape
         onClose()
         return
       }
@@ -39,7 +45,11 @@ export default function PortfolioCaseOverlay({ work, onClose }) {
       document.removeEventListener('keydown', onKeyDown)
       if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
     }
-  }, [work, onClose])
+  }, [work, onClose, lightboxItem])
+
+  useEffect(() => {
+    if (!work) setLightboxItem(null)
+  }, [work])
 
   return (
     <AnimatePresence>
@@ -69,7 +79,7 @@ export default function PortfolioCaseOverlay({ work, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Закрыть кейс"
+              aria-label={t.portfolio.closeAria}
               className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-silver/30 bg-obsidian/60 text-platinum backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.5">
@@ -77,13 +87,19 @@ export default function PortfolioCaseOverlay({ work, onClose }) {
               </svg>
             </button>
 
-            <div className="aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
+            <button
+              type="button"
+              onClick={() => setLightboxItem({ type: 'photo', src: work.cover, alt: work.title })}
+              aria-label={t.portfolio.coverAria(work.title)}
+              data-cursor-magnet
+              className="block aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]"
+            >
               <img src={work.cover} alt="" className="h-full w-full object-cover" />
-            </div>
+            </button>
 
             <div className="px-6 py-8 sm:px-10 sm:py-10">
               <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-silver-dim">
-                {work.tag}
+                {work.caption}
               </p>
               <h2
                 id="case-overlay-title"
@@ -92,50 +108,42 @@ export default function PortfolioCaseOverlay({ work, onClose }) {
                 {work.title}
               </h2>
               <p className="mt-4 max-w-xl font-sans text-[15px] leading-relaxed text-silver">
-                {work.summary}
+                {work.description}
               </p>
-
-              <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 border-t border-silver/15 pt-6 font-sans text-sm sm:grid-cols-3">
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-silver-dim">Роль</dt>
-                  <dd className="mt-1 text-silver">{work.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-silver-dim">Инструменты</dt>
-                  <dd className="mt-1 text-silver">{work.tools}</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-silver-dim">Год</dt>
-                  <dd className="mt-1 text-silver">{work.year}</dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 space-y-6 border-t border-silver/15 pt-6">
-                <div>
-                  <h3 className="font-serif text-lg font-light text-platinum">Концепция</h3>
-                  <p className="mt-2 font-sans text-[15px] leading-relaxed text-silver">{work.concept}</p>
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg font-light text-platinum">Процесс</h3>
-                  <p className="mt-2 font-sans text-[15px] leading-relaxed text-silver">{work.process}</p>
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg font-light text-platinum">Итог</h3>
-                  <p className="mt-2 font-sans text-[15px] leading-relaxed text-silver">{work.result}</p>
-                </div>
-              </div>
 
               {work.gallery.length > 0 && (
                 <div className="mt-8 grid grid-cols-2 gap-3 border-t border-silver/15 pt-6 sm:grid-cols-3">
-                  {work.gallery.map((src) => (
-                    <div key={src} className="aspect-[3/4] overflow-hidden rounded-[2px] bg-obsidian">
-                      <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    </div>
-                  ))}
+                  {work.gallery.map((item, i) =>
+                    item.type === 'video' ? (
+                      <VideoCard
+                        key={item.src}
+                        src={item.src}
+                        poster={item.poster}
+                        aspect="aspect-[3/4]"
+                        ariaLabel={t.portfolio.videoAria(work.title)}
+                        onOpen={() =>
+                          setLightboxItem({ type: 'video', src: item.src, poster: item.poster, title: work.title })
+                        }
+                      />
+                    ) : (
+                      <button
+                        key={item.src}
+                        type="button"
+                        onClick={() => setLightboxItem({ type: 'photo', src: item.src, alt: work.title })}
+                        aria-label={t.portfolio.photoAria(work.title, i + 1)}
+                        data-cursor-magnet
+                        className="flex items-center justify-center overflow-hidden rounded-[2px] bg-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-silver"
+                      >
+                        <img src={item.src} alt="" loading="lazy" className="h-auto w-full object-contain" />
+                      </button>
+                    ),
+                  )}
                 </div>
               )}
             </div>
           </motion.div>
+
+          <MediaLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
         </motion.div>
       )}
     </AnimatePresence>

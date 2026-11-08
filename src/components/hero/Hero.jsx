@@ -6,10 +6,12 @@ import ScrollIndicator from './ScrollIndicator'
 import MagneticButton from './MagneticButton'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { heroStagger, revealVariants } from '../../lib/motion'
+import { useLanguage } from '../../lib/i18n/LanguageContext'
 
 export default function Hero() {
   const heroRef = useRef(null)
   const reducedMotion = usePrefersReducedMotion()
+  const { t } = useLanguage()
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -36,43 +38,19 @@ export default function Hero() {
         style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }}
         className="relative z-10 mt-auto flex flex-col gap-4 px-5 pb-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:gap-5 sm:px-8 md:max-w-2xl md:gap-7 md:px-16 md:pb-28 lg:px-24"
       >
-        <motion.p
-          variants={revealVariants}
-          className="font-sans text-[11px] uppercase tracking-[0.32em] text-silver-dim [text-shadow:0_2px_16px_rgba(0,0,0,0.65)] md:text-xs"
-        >
-          Maya Isaeva — Visual Director &amp; AI Creator
-        </motion.p>
-
         <motion.h1
           variants={revealVariants}
-          className="font-serif text-[clamp(1.7rem,5svh,2.6rem)] font-light leading-[1.08] tracking-[-0.01em] text-platinum [text-shadow:0_2px_20px_rgba(0,0,0,0.65)] sm:text-6xl sm:leading-[1.12] md:text-6xl lg:text-7xl"
+          className="font-serif text-[clamp(1.5rem,4.3svh,2.2rem)] font-light leading-[1.18] tracking-[-0.01em] text-platinum [text-shadow:0_2px_20px_rgba(0,0,0,0.65)] sm:text-4xl sm:leading-[1.2] md:text-5xl"
         >
-          <span className="md:hidden">
-            Создаю
-            <br />
-            визуальные <em className="italic text-silver">миры</em>
-            <br />
-            на пересечении
-            <br />
-            fashion
-            <br />
-            <em className="italic text-silver">и технологий.</em>
-          </span>
-          <span className="hidden md:inline">
-            Создаю визуальные <em className="italic text-silver">миры</em>
-            <br />
-            на пересечении fashion
-            <br />
-            <em className="italic text-silver">и технологий.</em>
-          </span>
+          {t.hero.headlinePlain}{' '}
+          <em className="italic text-silver">{t.hero.headlineEm}</em>
         </motion.h1>
 
         <motion.p
           variants={revealVariants}
           className="max-w-md font-sans text-[clamp(0.8rem,2.2svh,0.9375rem)] leading-snug text-silver [text-shadow:0_2px_16px_rgba(0,0,0,0.65)] sm:leading-relaxed md:text-base"
         >
-          Кинематографичные AI-вселенные, рекламные концепции и визуальные
-          истории — там, где технология становится инструментом режиссуры.
+          {t.hero.subheadline}
         </motion.p>
 
         <motion.div
@@ -84,18 +62,18 @@ export default function Hero() {
             href="#works"
             variant="primary"
             data-cursor-magnet
-            aria-label="Смотреть работы — перейти к портфолио"
+            aria-label={t.hero.ctaPrimaryAria}
           >
-            Смотреть работы
+            {t.hero.ctaPrimary}
           </MagneticButton>
           <MagneticButton
             as="a"
             href="#contact"
             variant="secondary"
             data-cursor-magnet
-            aria-label="Обсудить проект — перейти к контактам"
+            aria-label={t.hero.ctaSecondaryAria}
           >
-            Обсудить проект
+            {t.hero.ctaSecondary}
           </MagneticButton>
         </motion.div>
       </motion.div>

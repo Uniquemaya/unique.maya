@@ -1,16 +1,19 @@
 import { useState } from 'react'
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
-
-const links = [
-  { href: '#works', label: 'Works' },
-  { href: '#story', label: 'Story' },
-  { href: '#contact', label: 'Contact' },
-]
+import { useLanguage } from '../../lib/i18n/LanguageContext'
+import LanguageSwitch from '../common/LanguageSwitch'
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { scrollY } = useScroll()
+  const { t } = useLanguage()
+
+  const links = [
+    { href: '#works', label: t.nav.works },
+    { href: '#story', label: t.nav.story },
+    { href: '#contact', label: t.nav.contact },
+  ]
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     setScrolled(v > 24)
@@ -29,7 +32,7 @@ export default function Navigation() {
       style={{ paddingTop: `max(env(safe-area-inset-top), ${scrolled ? '0.75rem' : '1.25rem'})` }}
     >
       <nav
-        aria-label="Основная навигация"
+        aria-label={t.nav.mainNavAria}
         className="mx-auto flex max-w-[1440px] items-center justify-between px-5 md:px-10"
       >
         <a
@@ -37,7 +40,7 @@ export default function Navigation() {
           data-cursor-magnet
           className="font-sans text-[13px] font-medium tracking-[0.24em] text-platinum focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver"
         >
-          MAYA ISAEVA
+          {t.nav.brand}
         </a>
 
         <ul className="hidden items-center gap-9 md:flex">
@@ -55,30 +58,36 @@ export default function Navigation() {
           <li>
             <a
               href="#contact"
-              aria-label="Start a project — обсудить проект"
+              aria-label={t.nav.startProject}
               data-cursor-magnet
               className="rounded-[2px] border border-silver/40 px-4 py-2 font-sans text-[12px] tracking-[0.1em] text-platinum transition-colors hover:border-silver hover:bg-silver/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver"
             >
-              Start a project
+              {t.nav.startProject}
             </a>
+          </li>
+          <li>
+            <LanguageSwitch />
           </li>
         </ul>
 
-        <button
-          type="button"
-          aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
-          aria-expanded={menuOpen}
-          aria-controls="hero-mobile-menu"
-          onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] md:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver"
-        >
-          <span
-            className={`h-px w-5 bg-platinum transition-transform duration-300 ${menuOpen ? 'translate-y-[3px] rotate-45' : ''}`}
-          />
-          <span
-            className={`h-px w-5 bg-platinum transition-transform duration-300 ${menuOpen ? '-translate-y-[3px] -rotate-45' : ''}`}
-          />
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageSwitch />
+          <button
+            type="button"
+            aria-label={menuOpen ? t.nav.closeMenuAria : t.nav.openMenuAria}
+            aria-expanded={menuOpen}
+            aria-controls="hero-mobile-menu"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver"
+          >
+            <span
+              className={`h-px w-5 bg-platinum transition-transform duration-300 ${menuOpen ? 'translate-y-[3px] rotate-45' : ''}`}
+            />
+            <span
+              className={`h-px w-5 bg-platinum transition-transform duration-300 ${menuOpen ? '-translate-y-[3px] -rotate-45' : ''}`}
+            />
+          </button>
+        </div>
       </nav>
 
       {menuOpen && (
@@ -101,7 +110,7 @@ export default function Navigation() {
             onClick={() => setMenuOpen(false)}
             className="w-fit rounded-[2px] border border-silver/40 px-4 py-2 font-sans text-xs tracking-[0.1em] text-platinum"
           >
-            Start a project
+            {t.nav.startProject}
           </a>
         </div>
       )}

@@ -160,19 +160,22 @@ export default function StarSerpent() {
     // Local box the serpent silhouette is drawn/anchored within, positioned
     // as a percentage of the viewport so it travels down the page as the
     // user scrolls while always staying inside the fixed viewport frame.
-    const boxW = () => (isMobile ? vw * 0.62 : vw * 0.4)
-    const boxH = () => (isMobile ? vh * 0.4 : vh * 0.55)
+    // Sized/anchored to clear the hero portrait's centered face — tucked
+    // into the top-right corner on first paint, only growing into its full
+    // sway once it has drifted down past the headline/face zone.
+    const boxW = () => (isMobile ? vw * 0.34 : vw * 0.3)
+    const boxH = () => (isMobile ? vh * 0.22 : vh * 0.5)
 
     function anchorFor(progress) {
-      // 0 - 0.08: sits in the Hero's right-third zone.
+      // 0 - 0.08: tucked into the Hero's top-right corner, clear of the face.
       // 0.08 - 0.82: slow descent with side-to-side sway through the page.
       // 0.82 - 1: settles low, ready for the dissolve/reform finale.
       const travel = smoothstep(0.08, 0.82, progress)
-      const topPct = 0.09 + travel * 0.62
+      const topPct = 0.04 + travel * 0.66
       const sway = Math.sin(progress * Math.PI * 5) * (isMobile ? 0.03 : 0.05)
-      const rightPct = (isMobile ? 0.34 : 0.06) + sway
+      const rightPct = (isMobile ? 0.04 : 0.03) + sway
       return {
-        x: vw - boxW() - vw * Math.max(0.02, rightPct),
+        x: vw - boxW() - vw * Math.max(0.01, rightPct),
         y: vh * topPct,
       }
     }

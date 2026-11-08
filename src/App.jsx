@@ -2,6 +2,8 @@ import Hero from './components/hero/Hero'
 import StarSerpent from './components/StarSerpent'
 import StarCursor from './components/StarCursor'
 import Portfolio from './components/sections/Portfolio'
+import IndividualVideos from './components/sections/IndividualVideos'
+import VideoCollections from './components/sections/VideoCollections'
 import Story from './components/sections/Story'
 import Beliefs from './components/sections/Beliefs'
 import Services from './components/sections/Services'
@@ -16,6 +18,8 @@ function App() {
       <StarCursor />
       <Hero />
       <Portfolio />
+      <IndividualVideos />
+      <VideoCollections />
       <Story />
       <Beliefs />
       <Services />

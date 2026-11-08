@@ -1,7 +1,11 @@
 import SectionReveal from '../common/SectionReveal'
 import AtmosphericLayers from '../common/AtmosphericLayers'
+import { contactLinks } from '../../lib/assets'
+import { useLanguage } from '../../lib/i18n/LanguageContext'
 
 export default function Contact() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="contact"
@@ -11,22 +15,20 @@ export default function Contact() {
       <AtmosphericLayers starCount={36} seed={91} withGlow={false} />
 
       <SectionReveal className="relative z-10 mx-auto w-full max-w-3xl px-5 text-center sm:px-8 md:px-16">
-        <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-silver-dim">Контакты</p>
+        <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-silver-dim">{t.contact.eyebrow}</p>
         <h2 className="mt-4 font-serif text-4xl font-light leading-tight text-platinum sm:text-5xl md:text-6xl">
-          Давайте создадим
+          {t.contact.headingLine1}
           <br />
-          что-то <em className="italic text-silver">незабываемое.</em>
+          {t.contact.headingLine2Plain}
+          <em className="italic text-silver">{t.contact.headingLine2Em}</em>
         </h2>
-        <p className="mx-auto mt-6 max-w-md font-sans text-[15px] leading-relaxed text-silver">
-          Беру ограниченное число проектов в сезон. Расскажите, какой мир вы
-          хотите построить — и я отвечу лично.
-        </p>
+        <p className="mx-auto mt-6 max-w-md font-sans text-[15px] leading-relaxed text-silver">{t.contact.text}</p>
 
         <div className="mt-12 flex flex-col items-center gap-4 font-sans text-[13px] tracking-[0.08em] sm:flex-row sm:justify-center">
           <a
-            href="mailto:isaeva.bee@yandex.ru"
+            href={contactLinks.mailto}
             data-cursor-magnet
-            aria-label="Написать письмо на почту"
+            aria-label={t.contact.mailAria}
             className="inline-flex w-full items-center justify-center gap-2.5 rounded-[2px] border border-silver/45 px-7 py-3.5 text-platinum transition-colors hover:border-silver hover:bg-white/[0.04] hover:text-milk focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver sm:w-auto"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.5" aria-hidden="true">
@@ -36,26 +38,28 @@ export default function Contact() {
             Mail
           </a>
           <a
-            href="tel:+79882121771"
+            href={contactLinks.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
             data-cursor-magnet
-            aria-label="Позвонить по телефону"
+            aria-label={t.contact.telegramAria}
             className="inline-flex w-full items-center justify-center gap-2.5 rounded-[2px] border border-silver/45 px-7 py-3.5 text-platinum transition-colors hover:border-silver hover:bg-white/[0.04] hover:text-milk focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver sm:w-auto"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.5" aria-hidden="true">
               <path
-                d="M5 4h3.2l1.4 4.2-2 1.6a12 12 0 0 0 6.6 6.6l1.6-2 4.2 1.4V19a1.6 1.6 0 0 1-1.7 1.6A16 16 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"
+                d="M3.5 12.5l16-7.2-3 15-5-3.8-2.6 2.6-.4-4 9-7.8-11 6.3-3-1.1z"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            Mobile
+            Telegram
           </a>
           <a
-            href="https://instagram.com/unique.maya"
+            href={contactLinks.instagram}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             data-cursor-magnet
-            aria-label="Открыть профиль в Instagram"
+            aria-label={t.contact.instagramAria}
             className="inline-flex w-full items-center justify-center gap-2.5 rounded-[2px] border border-silver/45 px-7 py-3.5 text-platinum transition-colors hover:border-silver hover:bg-white/[0.04] hover:text-milk focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-silver sm:w-auto"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.5" aria-hidden="true">
@@ -69,7 +73,7 @@ export default function Contact() {
       </SectionReveal>
 
       <p className="relative z-10 mt-20 text-center font-sans text-[11px] tracking-[0.15em] text-silver-dim">
-        © {new Date().getFullYear()} Maya Isaeva
+        {t.contact.copyright(new Date().getFullYear())}
       </p>
     </section>
   )

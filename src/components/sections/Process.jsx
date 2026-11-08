@@ -1,40 +1,16 @@
 import SectionReveal from '../common/SectionReveal'
-
-const steps = [
-  {
-    n: '01',
-    title: 'Открытие',
-    text: 'Понимание бренда, аудитории и истории, которую стоит рассказать.',
-  },
-  {
-    n: '02',
-    title: 'Креативная концепция',
-    text: 'Единая идея, проверенная на каждой точке контакта.',
-  },
-  {
-    n: '03',
-    title: 'Визуальная разработка',
-    text: 'Настроение, палитра, текстура и построение мира в движении.',
-  },
-  {
-    n: '04',
-    title: 'Продакшн',
-    text: 'Генерация, режиссура и доработка, кадр за кадром.',
-  },
-  {
-    n: '05',
-    title: 'Сдача проекта',
-    text: 'Готовый мир, адаптированный под каждую платформу.',
-  },
-]
+import { useLanguage } from '../../lib/i18n/LanguageContext'
 
 export default function Process() {
+  const { t } = useLanguage()
+  const { eyebrow, title, steps } = t.process
+
   return (
     <section id="process" className="relative bg-obsidian py-24 text-milk md:py-32">
       <SectionReveal className="relative z-10 px-5 sm:px-8 md:px-16 lg:px-24">
-        <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-silver-dim">Процесс</p>
+        <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-silver-dim">{eyebrow}</p>
         <h2 className="mt-4 max-w-2xl font-serif text-4xl font-light leading-tight text-platinum sm:text-5xl">
-          Рабочий процесс
+          {title}
         </h2>
       </SectionReveal>
 

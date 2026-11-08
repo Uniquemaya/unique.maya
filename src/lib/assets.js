@@ -1,204 +1,167 @@
-// Central asset registry.
+// Central media registry for the "UNIQUE MAYA" site — paths only, no copy.
+// All visible text lives in lib/i18n/translations.js and is merged onto
+// these records by `slug` in lib/i18n/content.js, so every section stays
+// fully bilingual without touching file paths.
 //
-// task2.md references files with idealized names (e.g. `mask-quenn-1.jpg`),
-// but the real files shipped in `public/assets/**` use different extensions
-// (.jpeg/.png instead of .jpg, .mov instead of .mp4) and one has stray
-// spacing (`transfer - 13.png`). This module is the single place that maps
-// the brief's logical names to what is actually on disk, so every section
-// component can stay written against clean, task2-matching identifiers.
-//
-// Video note: source .mov files were transcoded to web-safe, audio-stripped
-// .mp4 (h264/yuv420p, faststart) via scripts/transcode-videos.cjs, with a
-// same-stem .jpg poster generated per clip — see task notes for why (muted
-// autoplay across browsers needs mp4, not mov).
+// Folder/file names on disk are verified against the real filesystem (see
+// scripts/optimize-media-v2.cjs for how the .mp4/.jpg siblings are derived
+// from the raw .mov/.png sources — originals are never modified).
 
-const photo = (name) => encodeURI(`/assets/ai photo/${name}`)
-const video = (name) => encodeURI(`/assets/ai video/${name}`)
-const real = (name) => encodeURI(`/assets/real works/${name}`)
-const hero = (name) => encodeURI(`/assets/hero-main/${name}`)
+const asset = (folder, name) => encodeURI(`/assets/${folder}/${name}`)
+
+const hero = (name) => asset('hero-main', name)
+const alber = (name) => asset('photos.01.ALBER', name)
+const urban = (name) => asset('photos.urban', name)
+const miss = (name) => asset('photos.miss', name)
+const fragile = (name) => asset('photos.fragile', name)
+const red = (name) => asset('photos.red', name)
+const sur = (name) => asset('photos.sur', name)
+const aiVideo = (name) => asset('ai video', name)
+const col1 = (name) => asset('video-collection-01', name)
+const col2 = (name) => asset('video-collection-02', name)
+const col3 = (name) => asset('video-collection-03', name)
+const real = (name) => asset('real works', name)
 
 export const heroMedia = {
   desktop: hero('hero-main.jpg'),
   mobile: hero('hero-main-mobile.jpg'),
 }
 
-export const portfolioWorks = [
+// photoItem / videoItem helpers keep the mixed-media galleries (e.g. the
+// Miss 38 project embeds a video among its photos) uniformly shaped.
+const ph = (src) => ({ type: 'photo', src })
+const vid = (src, poster) => ({ type: 'video', src, poster })
+
+// Order here drives card order on the page — matching text lives at the
+// same `slug` key in translations.js (portfolio.projects).
+export const photoProjectsMedia = [
   {
-    slug: 'blade-veil',
-    title: 'Blade & Veil',
-    tag: 'AI Portrait Series',
-    summary:
-      'Триптих о героине на пути от воительницы к невесте смерти: бронзовые доспехи, архитектурная белизна и ритуальное венчание с оружием.',
-    role: 'Креативная концепция, AI-генерация',
-    tools: 'Midjourney, Runway',
-    year: '2025',
-    concept:
-      'Трансформация героини через материю и оружие: бронзовый воинский образ из слоистых металлизированных тканей, лаконичный белый костюм-платье архитектурного кроя и невеста-воительница в белых драпировках с кинжалом в руке. Каждый образ — своя стадия одного ритуала, от земной брони до ритуальной чистоты.',
-    process:
-      'Каждый кадр выстраивался вокруг единого силуэта героини. Общая работа с драпировкой, слоями и контрастом фактур (металл, шёлк, тюль) держит серию как одну историю, а не разрозненные генерации.',
-    result:
-      'Кейс показывает работу с оружием и тканью как повествовательными элементами — кинжал и веерные складки становятся частью характера героини, а не просто деталью стиля.',
-    cover: photo('diamond-veil-new-1.png'),
-    gallery: [photo('diamond-veil-new-2.png'), photo('diamond-veil-new-3.png'), photo('diamond-veil-new-4.png')],
+    slug: 'fragile',
+    cover: fragile('photo-fragile-1.png'),
+    gallery: [2, 3, 4].map((n) => ph(fragile(`photo-fragile-${n}.png`))),
+    lightCover: true,
   },
   {
-    slug: 'the-mask-queen',
-    title: 'The Mask Queen',
-    tag: 'AI Portrait',
-    summary:
-      'Одиночный, почти иконописный кадр — золотой ритуальный убор и жест молитвы, переосмысленные как высокая мода.',
-    role: 'Концепция и AI-генерация',
-    tools: 'Midjourney, Photoshop',
-    year: '2025',
-    concept:
-      'Работа обращается к языку религиозной иконографии, но переводит его в материал и силуэт: бархат, жемчуг и позолота вместо канонической живописи.',
-    process:
-      'Особое внимание уделялось симметрии композиции и свету, идущему из-за головы героини — чтобы кадр держался на одном чётком, почти скульптурном жесте.',
-    result:
-      'Один из самых узнаваемых кадров портфолио — часто используется как визитная карточка стиля.',
-    cover: photo('mask-quenn-1.png'),
+    slug: 'urban',
+    cover: urban('photo-urban-1.png'),
     gallery: [
-      photo('mask-quenn-2.png'),
-      photo('mask-queen-3.png'),
-      photo('mask-queen-4.png'),
-      photo('mask-queen-5.jpeg'),
+      ph(urban('photo-urban-2.png')),
+      ph(urban('photo-urban-3.png')),
+      ph(urban('photo-urban-4.png')),
+      ph(urban('photo-urban-5.png')),
+      ph(urban('photo-urban-6.png')),
+      ph(urban('photo-urban-7.png')),
+      ph(urban('photo-urban-8.png')),
+      ph(urban('photo-urban-9.png')),
+      ph(urban('photo-urban-10.JPG')),
+      ph(urban('photo-urban-11.JPG')),
     ],
   },
   {
-    slug: 'cathedral-shadows',
-    title: 'Cathedral Shadows',
-    tag: 'AI Fashion Editorial',
-    summary:
-      'Портретная серия в свете свечей — там, где готическая архитектура встречается с современной кутюрной эстетикой.',
-    role: 'AI-режиссура, пост-обработка',
-    tools: 'Midjourney, Photoshop',
-    year: '2025',
-    concept:
-      'Идея строилась на контрасте — холодный блеск ткани и тёплое, почти церковное свечение свечей. Хотелось, чтобы кадр ощущался как остановленный момент внутри старинного пространства.',
-    process:
-      'Каждый образ прорабатывался через несколько генеративных проходов с акцентом на точность света и фактуру металлизированной ткани.',
-    result:
-      'Серия стала одной из ключевых в портфолио — использована как референс атмосферы для последующих fashion-проектов.',
-    cover: photo('gothic-balletcore-style.png'),
+    slug: 'miss-38',
+    cover: miss('photo-miss-1.png'),
     gallery: [
-      photo('sacred-world.png'),
-      photo('sacred-world-1.png'),
-      photo('sacred-world-2.png'),
-      photo('sacred-world-3.png'),
-      photo('cathedral-shadows-2.jpeg'),
-      photo('cathedral-shadows-3.jpeg'),
-      photo('cathedral-shadows-4.jpeg'),
+      ph(miss('photo-miss-2.png')),
+      ph(miss('photo-miss-3.png')),
+      ph(miss('photo-miss-4.JPG')),
+      ph(miss('photo-miss-5.png')),
+      ph(miss('photo-miss-6.png')),
+      ph(miss('photo-miss-7.png')),
+      ph(miss('photo-miss-8.png')),
+      ph(miss('photo-miss-9.png')),
+      ph(miss('photo-miss-10.png')),
+      vid(miss('video-miss-11.mp4'), miss('video-miss-11.jpg')),
     ],
+    lightCover: true,
   },
   {
-    slug: 'mirror-transfer',
-    title: 'Mirror Transfer',
-    tag: 'Fashion Interpretation',
-    summary:
-      'Эксперимент с переносом образа на новый силуэт: искажённое зеркальное повторение, чистый студийный кадр и закрытый вуалью портрет.',
-    role: 'AI-стилизация, арт-дирекшн',
-    tools: 'Midjourney, Photoshop',
-    year: '2025',
-    concept:
-      'Цель — показать один и тот же гардероб через три разных визуальных языка: гипнотическое повторение, строгую студийную съёмку и почти тревожную закрытость.',
-    process:
-      'Базовый образ переносился между разными постановками и средами с сохранением кроя и текстуры ткани.',
-    result:
-      'Кейс показывает гибкость AI-стилизации при работе с одним и тем же гардеробом для разных настроений кампании.',
-    cover: photo('transfer-1.png'),
-    gallery: [
-      photo('transfer-2.png'),
-      photo('transfer-4.png'),
-      photo('transfer-5.png'),
-      photo('transfer-7.png'),
-      photo('transfer-9.png'),
-      photo('transfer-11.png'),
-      photo('transfer - 13.png'),
-    ],
+    slug: 'alber',
+    cover: alber('photo-ALBER-1.png'),
+    gallery: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => ph(alber(`photo-ALBER-${n}.png`))),
   },
   {
-    slug: 'metal-mythology',
-    title: 'Metal Mythology',
-    tag: 'AI Fashion Editorial',
-    summary:
-      'Исследование жидкого металла в костюме и церемониального золотого убора — материал как главный герой кадра.',
-    role: 'AI-генерация, работа с материалом',
-    tools: 'Midjourney, Photoshop',
-    year: '2024',
-    concept:
-      'Проект отталкивался от идеи одежды как доспеха — вышивка и металл создают ощущение силы и церемониальности одновременно.',
-    process:
-      'Ключевая сложность — сохранить достоверность отражений металла и вышивки при сохранении мягкости черт модели.',
-    result:
-      'Серия легла в основу визуального языка для последующих проектов на тему «мода как ритуал».',
-    cover: photo('mystery-portrait.jpeg'),
-    gallery: [
-      photo('metal-mythology-2.png'),
-      photo('metal-mythology-3.png'),
-      photo('metal-mythology-4.png'),
-    ],
+    slug: 'red-thread',
+    cover: red('photo-red-1.png'),
+    gallery: [2, 3, 4, 5, 6, 7, 8, 9].map((n) => ph(red(`photo-red-${n}.png`))),
+    lightCover: true,
   },
   {
-    slug: 'silent-caravan',
-    title: 'Silent Caravan',
-    tag: 'AI World-Building',
-    summary:
-      'Процессия фигур в зеркальных шлемах посреди пустыни — на стыке научной фантастики и церемониального костюма.',
-    role: 'Концепция, AI-генерация',
-    tools: 'Midjourney, Runway',
-    year: '2024',
-    concept:
-      'Мир строился вокруг идеи безмолвного ритуального шествия — фигуры без лиц, но с характером, читаемым через силуэт и материал.',
-    process:
-      'Каждая сцена — отдельная генеративная композиция, объединённая общей палитрой пустыни и одинаковой геометрией шлемов.',
-    result:
-      'Проект стал основой авторской линии world-building кадров, не привязанных к конкретному бренду.',
-    cover: photo('ethnic&futurism style 1.jpeg'),
-    gallery: [
-      photo('ethnic&futurism style 3.png'),
-      photo('ethnic&futurism style 4.jpeg'),
-      photo('ethnic&futurism style 5.jpeg'),
-      photo('ethnic&futurism style 6.png'),
-      photo('silent-caravan-2.jpeg'),
-      photo('silent-caravan-3.png'),
-      photo('silent-caravan-4.jpeg'),
-      photo('silent-caravan-5.jpeg'),
-    ],
+    slug: 'beyond',
+    cover: sur('photo-sur-1.png'),
+    gallery: [2, 3, 4].map((n) => ph(sur(`photo-sur-${n}.png`))),
   },
 ]
 
-// Transcoded, audio-stripped, faststart mp4s (see scripts/transcode-videos.cjs).
-// Files that already shipped as .mp4 are used as-is.
-export const aiFilms = [
-  { src: video('vid-balenciaga-opt.mp4'), poster: video('vid-balenciaga-opt.jpg'), caption: 'Campaign Balenciaga' },
-  { src: video('vid-perfume.mp4'), poster: video('vid-perfume.jpg'), caption: 'Parfum' },
-  { src: video('vid-cream1.mp4'), poster: null, caption: 'Крем' },
-  { src: video('vid-cream2.mp4'), poster: video('vid-cream2.jpg'), caption: 'Крем' },
-  { src: video('vid-accesorries-opt.mp4'), poster: video('vid-accesorries-opt.jpg'), caption: 'Аксессуары' },
-  { src: video('vid-accesorries1-opt.mp4'), poster: video('vid-accesorries1-opt.jpg'), caption: 'Аксессуары' },
-  { src: video('vid-accessories-2.mp4'), poster: video('vid-accessories-2.jpg'), caption: 'Аксессуары' },
-  { src: video('vid-brass.mp4'), poster: video('vid-brass.jpg'), caption: 'Латунные изделия' },
+export const individualVideosMedia = [
+  { slug: 'miss38-motion', src: aiVideo('video-01-miss38.mp4'), poster: aiVideo('video-01-miss38.jpg') },
+  { slug: 'campbell', src: aiVideo('video-02-campbell.mp4'), poster: aiVideo('video-02-campbell.jpg') },
+  { slug: 'beauty-manicure', src: aiVideo('video-03-beauty-manicure.mp4'), poster: aiVideo('video-03-beauty-manicure.jpg') },
+  { slug: 'balenciaga', src: aiVideo('video-04-balenciaga.mp4'), poster: aiVideo('video-04-balenciaga.jpg') },
+  { slug: 'gothic-cream', src: aiVideo('video-05-gothic-cream.mp4'), poster: aiVideo('video-05-gothic-cream.jpg') },
   {
-    src: video('vid-ethnic-futurism-style.mp4'),
-    poster: video('vid-ethnic-futurism-style.jpg'),
-    caption: 'Ethnic & Futurism',
+    slug: 'ethnic-futurism',
+    src: aiVideo('video-06-ethnic-futurism-style.mp4'),
+    poster: aiVideo('video-06-ethnic-futurism-style.jpg'),
   },
-  { src: video('vid-cinematic.mp4'), poster: video('vid-cinematic.jpg'), caption: 'Cinematic Fashion' },
-  { src: video('vid-cinematic1.mp4'), poster: video('vid-cinematic1.jpg'), caption: 'Cinematic Fashion' },
-  { src: video('vid-cinamatic3.mp4'), poster: video('vid-cinamatic3.jpg'), caption: 'Cinematic Fashion' },
-  { src: video('vid-extra2.mp4'), poster: video('vid-extra2.jpg'), caption: 'Cinematic Fashion' },
+  { slug: 'silent-caravan', src: aiVideo('video-07-silent-caravan.mp4'), poster: aiVideo('video-07-silent-caravan.jpg') },
+  { slug: 'cinematic-creative', src: aiVideo('video-08-cinematic.mp4'), poster: aiVideo('video-08-cinematic.jpg') },
+  { slug: 'alber-video', src: aiVideo('video-09-alber.mp4'), poster: aiVideo('video-09-alber.jpg') },
 ]
 
-export const realWorks = Array.from({ length: 12 }, (_, i) =>
-  real(i === 0 ? 'real-work.jpeg' : `real-work-${i}.jpeg`),
-)
+export const videoCollectionsMedia = [
+  {
+    slug: 'you-in-the-lead',
+    clips: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ src: col1(`video-role-${n}.mp4`), poster: col1(`video-role-${n}.jpg`) })),
+  },
+  {
+    slug: 'inside-the-movie',
+    clips: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ src: col2(`video-movie-${n}.mp4`), poster: col2(`video-movie-${n}.jpg`) })),
+  },
+  {
+    slug: 'stories-to-follow',
+    clips: [1, 2, 3, 4, 5].map((n) => ({ src: col3(`video-story-${n}.mp4`), poster: col3(`video-story-${n}.jpg`) })),
+  },
+]
+
+export const realWorks = [
+  real('real-work.JPG'),
+  real('real-work-1.jpeg'),
+  real('real-work-2.jpeg'),
+  real('real-work-3.jpeg'),
+  real('real-work-4.jpeg'),
+  real('real-work-5.jpeg'),
+  real('real-work-6.jpeg'),
+  real('real-work-7.jpeg'),
+  real('real-work-8.jpeg'),
+  real('real-work-9.jpeg'),
+  real('real-work-10.JPG'),
+  real('real-work-11.jpeg'),
+  real('real-work-12.webp'),
+  real('real-work-13.JPG'),
+  real('real-work-14.webp'),
+  real('real-work-15.JPG'),
+  real('real-work-16.jpeg'),
+  real('real-work-17.jpeg'),
+]
 
 export const backstageVideo = {
   src: real('vid-backstage.mp4'),
   poster: real('vid-backstage.jpg'),
 }
 
-export const decorativePhotos = {
-  randomA: photo('random-ai.jpeg'),
-  randomB: photo('random-ai-1.jpeg'),
+// slug keys match translations.js services.items
+export const servicesMedia = [
+  { slug: 'ai-photo-person', n: '01' },
+  { slug: 'ai-photo-product', n: '02' },
+  { slug: 'ai-video', n: '03' },
+  { slug: 'ai-creatives', n: '04' },
+  { slug: 'visual-direction', n: '05' },
+  { slug: 'ai-campaign', n: '06' },
+  { slug: 'real-shoot-ai', n: '07' },
+]
+
+export const contactLinks = {
+  mailto: 'mailto:isaeva.bee@yandex.ru',
+  telegram: 'https://t.me/uniquemaya',
+  instagram: 'https://instagram.com/unique.maya',
 }
